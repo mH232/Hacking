@@ -1,0 +1,21 @@
+URL:
+https://labs.hackadvisor.io/en/challenges/profilehub-idor
+
+Concept:
+This is an easy lab which teaches about how to exploit the api and find a way to access or leak other user's data. This is done simply by modifying user
+id in the Get request for example.
+
+Steps to solve: 
+- Navigating to the given URL in the challenge: http://interact/317b8720-2e2f-4ac1-b530-4403d8b20480/
+- Using the given credentials user@test.com:password123 to log in
+- Start Burp Suit after setting the proxy and the uploading the Brup Suit's certificate to the used browser 
+(The step of downloading the certificate is done via navigating to 127.0.0.1:8080 on the browser). Uploading the certificate is important because it tells the browser this is a legitimite website because Burp Suit is a proxy, meaning it will be a middle layer that capture all the trafic. 
+- Start intercepting in Burp Suit and look for the user profile page 
+- Change the id fromt 2 (which is for the test user) to 1 (which's given in the challenge that the id of the admin is 1)
+- Looking in the private notes (it is also mentioned in the challenge that the flag is there) we find the flag
+
+
+What did I learn ?
+- IDOR
+- Burp Suit & why we use it. 
+
