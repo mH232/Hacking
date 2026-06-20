@@ -1,0 +1,24 @@
+Hidden in plainsight
+
+The goal is to find hidden payload
+
+After downloading the image, I started with getting some info about the image 
+file img.jpg  -> img.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, comment: "c3RlZ2hpZGU6Y0VGNmVuZHZjbVE9", baseline, precision 8, 640x640, components 3
+As you can see the comment is a little bit unusuall
+I tryied to decode it
+
+I did the following 
+echo "c3RlZ2hpZGU6Y0VGNmVuZHZjbVE9" | base64 -d 
+I got this 
+steghide:cEF6endvcmQ=
+
+Now steghide is a well-know tool for steganography, mainly for extracting and hiding secrets inside normal files like images in this case
+But also notice the string after the : cEF6endvcmQ= 
+using echo "cEF6endvcmQ=" | base64 -d -> pAzzword 
+
+now using the steghide with the givven pAzzword passphrase 
+
+steghide extract img.jpg -p pAzzword
+we are able to extract flag.txt 
+
+cat flag.txt -> picoCTF{h1dd3n_1n_1m4g3_67479645}

@@ -1,0 +1,24 @@
+StegoRSA
+
+The goal is to decrypt a given message in flag.enc
+
+Now as usuall, starting off with the following command 
+file image.jpg -> we get the following strange comment 
+2d2d2d2d2d424547494e2050524956415445204b45592d2d2d2d2d0a4d494945766749424144414e42676b71686b6947397730424151454641415343424b67
+
+I tryied to decode it first using base64 but it wasn't valid input. 
+It turned out to be hexadecimal encoding
+
+echo "2d2d2d2d2d424547494e2050524956415445204b45592d2d2d2d2d0a4d494945766749424144414e42676b71686b6947397730424151454641415343424b67" | xxd -r -p
+The output is the following 
+-----BEGIN PRIVATE KEY-----
+MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBK
+
+
+which is the private key we need to decrypt the flag.enc (I stored it in private_key.pem)
+
+I will decrypt the file.enc using openssl 
+
+
+Before proceeding, it turned out that the previously mentioned to be the privete key above, isn't complete 
+so I used exiftool command and found the complete private key in the comment tag

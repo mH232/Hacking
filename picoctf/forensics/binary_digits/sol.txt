@@ -1,0 +1,6 @@
+Gitting some info about the file using file command we get the following: 
+	file digits.bin
+	digits.bin: ASCII text, with very long lines (65536), with no line terminators
+Some seaching shows that its not originaly a binary file because it doens't have line terminators, it's a text file that is stored in raw/unformatted way (I got this from ChatGPT)
+
+Using strings to see if there is anything readable and as a result there isn't any readable content	

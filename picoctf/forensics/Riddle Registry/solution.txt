@@ -1,0 +1,17 @@
+Riddle Registry
+
+The goal of this challenge is to find the flag in the metadata of the given pdf file (confidentail.pdf)
+
+Using pdf-parser tool to see the internal structure of the pdf file we have -> Result: Nothing too important to solve the challenge
+Note that the used command is pdf-parser confidential.pdf
+
+Now for malformed pdfs, the pdf-parser may stop parsing or skip somp parts, and to force it not to do so, we use -f option
+pdf-parser -f confidential.pdf | grep flag -> resulting in huge text and in the middle of it I found the following 
+"No flag here. Nice try though!"
+ 
+Maybe I was wrong when first used pdf-parser confidential.pdf
+the author field had this strange value "cGljb0NURntwdXp6bDNkX20zdGFkYXRhX2YwdW5kIV9lZTQ1NDk1MH0="
+It could be encoded
+
+I saved the value of author in author.txt and used base64 -d author.txt and I got the flag 
+flag -> picoCTF{puzzl3d_m3tadata_f0und!_ee454950}
